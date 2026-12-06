@@ -6,8 +6,8 @@ const { describe, test, expect } = require('@jest/globals');
 const ROOT = path.resolve(__dirname, '..');
 
 describe('Admin Dashboard & Hosting Smoke Checks', () => {
-    test('all local <script src> and <link href> assets in admin-dashboard.html exist on disk', () => {
-        const htmlPath = path.join(ROOT, 'admin-dashboard.html');
+    test('all local <script src> and <link href> assets in admin-dashboard.template.html exist on disk', () => {
+        const htmlPath = path.join(ROOT, 'admin-dashboard.template.html');
         expect(fs.existsSync(htmlPath)).toBe(true);
         const html = fs.readFileSync(htmlPath, 'utf8');
 
