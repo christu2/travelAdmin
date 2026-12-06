@@ -9,7 +9,8 @@
  * Usage: node firebase-trip-comparison.js
  */
 
-const admin = require('firebase-admin');
+const { initializeApp, deleteApp } = require('firebase-admin/app');
+const { getFirestore } = require('firebase-admin/firestore');
 const fs = require('fs');
 const path = require('path');
 
@@ -23,8 +24,9 @@ const WORKING_TRIP_ID = "zfszkeCOJOHRznZj3BiM";  // Working properly in iOS app
 const PROBLEMATIC_TRIP_ID = "2YCrbxW9LbrgznOXcpZt";  // Not showing up properly in iOS app
 
 // Initialize Firebase Admin (using Application Default Credentials)
+let app;
 try {
-    admin.initializeApp({
+    app = initializeApp({
         projectId: firebaseConfig.projectId
     });
     console.log('✅ Firebase Admin initialized successfully');
@@ -39,7 +41,7 @@ try {
     process.exit(1);
 }
 
-const db = admin.firestore();
+const db = getFirestore(app);
 
 /**
  * Retrieves a trip document from Firestore
@@ -400,7 +402,7 @@ async function main() {
         console.error(error.stack);
     } finally {
         // Clean up Firebase connection
-        await admin.app().delete();
+        await deleteApp(app);
     }
 }
 
