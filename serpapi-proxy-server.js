@@ -165,7 +165,8 @@ app.use((error, req, res, next) => {
     });
 });
 
-// Start server
+// Start server when run directly
+if (require.main === module) {
 app.listen(PORT, () => {
     console.log(`🔍 SerpAPI Proxy Server running on http://localhost:${PORT}`);
     console.log(`📍 Health check: http://localhost:${PORT}/api/health`);
@@ -207,5 +208,6 @@ app.listen(PORT, () => {
         });
     }
 });
+}
 
 module.exports = app;
